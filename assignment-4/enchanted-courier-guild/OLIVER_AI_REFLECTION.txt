@@ -1,0 +1,21 @@
+I basically told the AI, "for this class, do this". For example for GuildLog, I told it "for GuildLog, we need a static method that returns a static instance guildLog.
+ GuildLog must contain an ArrayList of Strings and we need to be able to use the guildLog instance to record(String string) and have that string appended to the array list.
+  The ArrayList should be accessible from .entries(), and you should not be able to modify the array directly (So we return a copy).
+   Adding to the array list should not accept null and should throw a null pointer exception at the start of the method.
+    GuildLog should have a clear() method that just calls clear() on the arraylist".
+
+    I decided on these specifications myself by looking at the actual tests myself and looking at what design patterns the assignment required.
+    For example, I looked at the test requiring Creature to throw a null pointer exception if a null DeliveryRequest is passed to it,
+    and I specifically told AI to throw a NUll Pointer in that situation rather than something like an Ilegal Argument.
+    Of course though, the AI would have been able to do everything in one prompt without me giving as detailed of specifications as I did.
+
+    After the AI was done, I looked at its code and ran tests after it did each class.
+    The tests never failed, and the behavior generally looked well designed without needing to prompt the AI to do further work
+
+    I used Codex on my computer and told it to record my original prompts and everything that it did.
+    Obviously the actual production code that it wrote is in the Java classes that I committed with git.
+
+    What I learned from this is that AI is able to implement pretty precise and correct code for simple programs like this, especially when it already has tests that define the behavior.
+
+    A couple days ago though, I had codex code me a frontend for my databases project, and it literally serialized blank text from the frontend as an empty string
+    instead of null in some places, which violated foreign key constraints when it shouldn't have, so it is clearly not actually flawless yet.

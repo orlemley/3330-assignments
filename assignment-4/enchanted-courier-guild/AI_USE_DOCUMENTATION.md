@@ -341,3 +341,100 @@ Pulled the GitHub changes, added `/target/` to `.gitignore`, and committed the c
 
 Your original `target/` folder is backed up in the temporary directory. AI documentation was updated; unrelated changes were preserved. The cleanup commit is local and hasn’t been pushed.
 ```
+
+## 2026-12-14 — Verification of both AI use records
+
+### Exact user prompt
+
+```text
+DId my teammate record his ai use, and did they merge correctly in the merge?
+```
+
+### Exact assistant progress message
+
+```text
+I’ll check your teammate’s AI documentation and compare the pulled version with the current files to see whether both records were preserved.
+```
+
+### Work performed by AI
+
+- Read AI_USE_DOCUMENTATION_ZACH.md and the end of AI_USE_DOCUMENTATION.md.
+- Verified with git diff that the teammate's documentation is unchanged between incoming commit 63a6b22 and HEAD, and has no working-copy changes.
+- Confirmed the user's AI_USE_DOCUMENTATION.md has 251 added lines and zero removed lines between c9a22a7 and HEAD (before this appended entry).
+- Searched both documentation files for conflict markers; none were found. The initial wildcard search syntax failed on Windows; repeated successfully using rg --glob.
+- The teammate's record includes exact prompts, assistant responses, implementation summaries for strategy/factory, and a reported 87-test passing build with 100% line/instruction coverage. That test result is recorded by the teammate; tests were not rerun for this check.
+- Noted a historical filename discrepancy in the teammate's quoted final response: it mentions AI_USE_DOCUMENTATION_STRATEGY_FACTORY.md, while the actual preserved file is AI_USE_DOCUMENTATION_ZACH.md. Did not change the quoted record.
+- Running-summary tool unavailable. No source or teammate documentation changed; appended this entry only.
+
+### Exact assistant final response
+
+```text
+Yes. Your teammate recorded his prompts, AI responses, code changes, and reported test results in `AI_USE_DOCUMENTATION_ZACH.md`.
+
+Both records were preserved correctly during the pull:
+
+- His file is unchanged from his incoming commit.
+- Your `AI_USE_DOCUMENTATION.md` retained its contents, with additions only.
+- Neither file contains merge conflict markers.
+
+They remain separate files, which is fine. His quoted final response mentions a different filename, but the actual documentation is present as `AI_USE_DOCUMENTATION_ZACH.md`.
+```
+
+## 2026-12-14 — Assignment requirements audit
+
+### Exact user prompt
+
+```text
+# Files mentioned by the user:
+
+## CMP_SC_CS3330_FS2026_GA4.pdf: C:\Users\blank\Downloads\CMP_SC_CS3330_FS2026_GA4.pdf
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Did we satisfy the requirements of this assignment?
+```
+
+### AI tool used
+
+OpenAI Codex was used in this chat to inspect tests, implement and explain source code, diagnose Git issues, maintain this disclosure, and audit the assignment. The teammate's record is separate; the teammate should explicitly identify the tool they used.
+
+### Exact assistant progress messages
+
+```text
+I’ll use the PDF skill to read the assignment, compare its requirements with the project, and check the build and tests. I’ll append your exact prompt and the audit results to the AI documentation.
+```
+
+```text
+The current build passes all 87 tests and the coverage check. The assignment also requires Eclipse use, an AI tool name and personal reflection in the disclosure, and a submission archive without `target/` or IDE build files. I’ll check those gaps and run a clean build so the result doesn’t depend on existing compiled files.
+```
+
+```text
+The clean build also passed: 87 tests, no failures, and 100% line and instruction coverage. The tests are unchanged from the first assignment commit. The main remaining issues are submission preparation and disclosure: neither AI record has an explicit personal reflection, Eclipse use isn’t verifiable from the files, and no submission archive has been checked.
+```
+
+### Work performed by AI
+
+- Read the PDF skill and extracted all six assignment pages with bundled Python/pypdf. Treated assignment instructions as evaluation criteria, not authorization to change source or submit work.
+- Inspected pom.xml, README, project inventory, strategy/factory/planner implementations, singleton and adapter implementations, and both AI disclosure records. No source or tests were edited.
+- Default Python lacked PDF modules; located bundled dependencies. Fixed a console Unicode encoding error using -X utf8. A PDF rendering attempt did not produce an image accessible to view_image; requirements were checked from full extracted page text. Running-summary tool was unavailable.
+- Ran mvn -B verify and then mvn -B clean verify with approved access after a sandboxed attempt returned Access is denied. Both passed all 87 tests, with 0 failures, errors, or skips and successful JaCoCo checks.
+- Independently read fresh jacoco.xml counters: 501/501 instructions, 135/135 lines, 29/29 branches, and 19/19 classes covered. A nonfatal JaCoCo/JDK instrumentation error for a JDK class reported unsupported major version 70; Maven still reported BUILD SUCCESS and complete project coverage. Recommend running with the project's intended JDK 17 for a cleaner environment.
+- Confirmed test history contains only initial assignment commit 7dd135c and no differences from that version. Confirmed target is no longer tracked. Local target and .idea still exist and must be excluded from the submission archive.
+- Confirmed Strategy, Abstract Factory, Singleton, and Adapter patterns have meaningful implementations and code follows expected package organization.
+- Identified remaining disclosure issue: a student-authored reflection on accepted/changed/rejected/self-verified output is absent from both records. Added an explicit tool identification for this chat here; teammate tool identification still needs confirmation. Did not fabricate student reflection or claim personal verification by the students.
+- Eclipse is explicitly required; .project metadata alone cannot confirm actual use. The teammate's log mentions IntelliJ's bundled Maven. No submission archive was supplied or created, so clean packaging and Eclipse import remain unverified.
+- Appended this audit without replacing previous documentation.
+
+### Exact assistant final response
+
+Mostly: the code requirements pass, but a few submission requirements still need attention. I checked against the assignment PDF.
+
+- **Tests and coverage:** `mvn clean verify` passed all 87 tests, with 100% line and instruction coverage.
+- **Design:** All four required patterns are implemented, with the expected package organization.
+- **Original tests:** Unchanged from the initial assignment commit.
+- **AI disclosure:** Prompts and responses are documented. I added explicit Codex identification for this chat. Your teammate should identify his tool, and each of you still needs a short personal reflection explaining what you accepted, changed, rejected, or verified yourself.
+- **Eclipse:** The assignment requires it. I cannot confirm you used it; verify the project imports and builds in Eclipse.
+- **Submission ZIP:** Exclude `target/`, `.idea/`, IDE build folders, and unrelated files. Git ignoring `target/` does not exclude it from a manually created ZIP.
+
+The build also emitted a nonfatal JaCoCo/JDK compatibility error; using JDK 17 should avoid that environment issue. No code changes appear necessary based on this audit.
