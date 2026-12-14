@@ -1,0 +1,1 @@
+I committed project and classpath even though the project said not to commit IDE files because these files are actually used by eclipse to be able to import projects, rather than just as IDE settings. I did not leave .idea/ committed

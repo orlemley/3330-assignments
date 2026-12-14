@@ -438,3 +438,51 @@ Mostly: the code requirements pass, but a few submission requirements still need
 - **Submission ZIP:** Exclude `target/`, `.idea/`, IDE build folders, and unrelated files. Git ignoring `target/` does not exclude it from a manually created ZIP.
 
 The build also emitted a nonfatal JaCoCo/JDK compatibility error; using JDK 17 should avoid that environment issue. No code changes appear necessary based on this audit.
+
+## 2026-12-14 — Eclipse project metadata guidance
+
+### Exact previous user prompt
+
+```text
+how am I supposed to make it work with eclipse without the IDE files
+```
+
+### Exact previous assistant response
+
+```text
+Eclipse can import the project directly from **`pom.xml`**:
+
+1. Select **File → Import → Maven → Existing Maven Projects**.
+2. Choose the `enchanted-courier-guild` folder.
+3. Select its `pom.xml` and click **Finish**.
+4. Use JDK 17 for the project.
+
+Eclipse generates its own configuration from Maven.
+
+My earlier wording was too broad: the assignment excludes **IDE-specific build folders**, not all IDE configuration files. Eclipse’s `.project`, `.classpath`, and `.settings/` can remain if needed. Exclude generated output such as `target/` and `bin/`, plus IntelliJ’s `.idea/` folder.
+```
+
+### Exact current user prompt
+
+```text
+should i commit project and classpath?
+```
+
+### Exact assistant progress message
+
+```text
+I’ll clarify which Eclipse files to commit and append this exchange and the previous Eclipse explanation to your AI documentation.
+```
+
+### Work performed by AI
+
+- Explained the distinction between Eclipse configuration metadata and generated build outputs using the assignment requirements already read.
+- Recommended committing portable .project and .classpath files for the required Eclipse workflow, avoiding machine-specific absolute paths. No Git commands or configuration changes were made; appended documentation only.
+
+### Exact assistant final response
+
+```text
+Yes—commit `.project` and `.classpath` for this Eclipse assignment, provided they don’t contain absolute paths specific to your computer.
+
+They are project configuration files, so the assignment’s ban on generated build folders does not exclude them. Keep `target/`, `bin/`, and `.idea/` out of the submission.
+```
